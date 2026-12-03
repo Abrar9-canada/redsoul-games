@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اربط الكلمات (400 لغز) | ألعاب 𝐑𝐄𝐃𝐒𝐎𝐔𝐋</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0d0f14;
+            --card-bg: #161922;
+            --accent: #e11d48;
+            --accent-hover: #be123c;
+            --gold: #f59e0b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #2a3042;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 14px;
+            width: 100%;
+            max-width: 840px;
+        }
+
+        .brand-tag {
+            color: var(--accent);
+            font-weight: 900;
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+
+        h1 {
+            font-size: 1.95rem;
+            font-weight: 900;
+        }
+
+        .levels-nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .level-btn {
+            background: var(--card-bg);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.25s ease;
+        }
+
+        .level-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-main);
+        }
+
+        .level-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.35);
+        }
+
+        .selector-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 22px;
+            background: var(--card-bg);
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        select {
+            background: var(--bg-dark);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            width: 100%;
+            max-width: 780px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .badge {
+            background: rgba(225, 29, 72, 0.16);
+            color: #fb7185;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .words-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .word-box {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .word-box:hover {
+            transform: translateY(-2px);
+            border-color: var(--gold);
+        }
+
+        .hint-section {
+            background: rgba(13, 15, 20, 0.75);
+            border: 1px dashed var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .word-count-info {
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 14px;
+            font-size: 1.05rem;
+        }
+
+        .dashes-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            direction: rtl;
+        }
+
+        .word-dashes {
+            display: flex;
+            gap: 6px;
+        }
+
+        .char-slot {
+            width: 34px;
+            height: 42px;
+            border-bottom: 3px solid var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 4px 4px 0 0;
+        }
+
+        .char-slot.first-letter {
+            border-bottom-color: var(--accent);
+            color: #fb7185;
+            background: rgba(225, 29, 72, 0.12);
+        }
+
+        .feedback {
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 14px;
+            min-height: 28px;
+            font-size: 1.08rem;
+        }
+
+        .feedback.success { color: var(--success); }
+        .feedback.error { color: #fb7185; }
+
+        .answer-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 1.08rem;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent);
+        }
+
+        .btn {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-copy {
+            background: #2563eb;
+            color: #ffffff;
+            width: 100%;
+            font-size: 1.08rem;
+        }
+
+        .btn-copy:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: var(--bg-dark);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            color: #ffffff;
+            border-color: var(--text-muted);
+        }
+
+        .controls-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .words-grid { grid-template-columns: 1fr; }
+            .answer-box { flex-direction: column; }
+            .char-slot { width: 28px; height: 36px; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-tag">ألعاب 𝐑𝐄𝐃𝐒𝐎𝐔𝐋</div>
+        <h1>🔗 لعبة اربط الكلمات</h1>
+    </header>
+
+    <div class="levels-nav" id="levelsNav">
+        <button class="level-btn active" data-level="easy" onclick="selectLevel('easy')">المستوى السهل (100)</button>
+        <button class="level-btn" data-level="medium" onclick="selectLevel('medium')">المستوى المتوسط (100)</button>
+        <button class="level-btn" data-level="hard" onclick="selectLevel('hard')">المستوى الصعب (100)</button>
+        <button class="level-btn" data-level="expert" onclick="selectLevel('expert')">المستوى الأصعب (100)</button>
+    </div>
+
+    <div class="selector-bar">
+        <label for="puzzleSelect">اختر رقم اللغز:</label>
+        <select id="puzzleSelect" onchange="jumpToPuzzle(this.value)"></select>
+        <span id="totalCountBadge" style="color: var(--text-muted); font-size: 0.9rem;"></span>
+    </div>
+
+    <div class="game-card">
+        <div class="card-header">
+            <span class="badge" id="levelLabel">المستوى السهل</span>
+            <span id="puzzleNumberLabel">لغز رقم #1</span>
+        </div>
+
+        <div class="words-grid" id="wordsGrid"></div>
+
+        <div class="hint-section">
+            <div class="word-count-info" id="wordCountInfo"></div>
+            <div class="dashes-container" id="dashesContainer"></div>
+        </div>
+
+        <div class="feedback" id="feedbackMsg"></div>
+
+        <div class="answer-box">
+            <input type="text" id="answerInput" placeholder="اكتب الرابط المشترك هنا..." onkeypress="if(event.key==='Enter') checkAnswer()">
+            <button class="btn btn-primary" onclick="checkAnswer()">تحقق</button>
+            <button class="btn btn-secondary" onclick="revealAnswer()">كشف الحل</button>
+        </div>
+
+        <button class="btn btn-copy" id="copyBtn" onclick="copyFormattedPuzzle()">
+            📋 نسخ اللغز بتنسيق ألعاب 𝐑𝐄𝐃𝐒𝐎𝐔𝐋
+        </button>
+
+        <div class="controls-row">
+            <button class="btn btn-secondary" onclick="prevPuzzle()">⬅️ اللغز السابق</button>
+            <button class="btn btn-secondary" onclick="nextPuzzle()">اللغز التالي ➡️</button>
+        </div>
+    </div>
+
+    <script>
+        const seedPuzzles = {
+            easy: [
+                { words: ["مفتاح", "باب", "قفل", "حارس"], answer: "الأمن والحماية" },
+                { words: ["قلم", "دفتر", "ممحاة", "مسطرة"], answer: "أدوات مدرسية" },
+                { words: ["طبيب", "ممرض", "مريض", "مستشفى"], answer: "الطب" },
+                { words: ["سمك", "سفينة", "شاطئ", "موج"], answer: "البحر" },
+                { words: ["شمس", "قمر", "نجوم", "كواكب"], answer: "الفضاء" },
+                { words: ["سكين", "شوكة", "ملعقة", "صحن"], answer: "أدوات الطعام" },
+                { words: ["أسد", "نمر", "فهد", "لبؤة"], answer: "السنوريات" },
+                { words: ["ذهب", "فضة", "ألماس", "ياقوت"], answer: "المعادن والأحجار" },
+                { words: ["طائرة", "قطار", "سيارة", "سفينة"], answer: "وسائل النقل" },
+                { words: ["عسل", "نحل", "خلية", "ملكة"], answer: "عالم النحل" },
+                { words: ["صابون", "شامبو", "منشفة", "مرآة"], answer: "النظافة الشخصية" },
+                { words: ["قميص", "بنطال", "فستان", "معطف"], answer: "الملابس" },
+                { words: ["مطر", "سحاب", "رعد", "برق"], answer: "الطقس" },
+                { words: ["قمح", "دقيق", "عجين", "خبز"], answer: "صناعة الخبز" },
+                { words: ["ملعب", "كرة", "حكم", "لاعب"], answer: "الرياضة" },
+                { words: ["جرس", "سبورة", "طالب", "معلم"], answer: "المدرسة" },
+                { words: ["عدسة", "كاميرا", "صورة", "مصور"], answer: "التصوير" },
+                { words: ["شراع", "مرساة", "قبطان", "ميناء"], answer: "الملاحة البحرية" },
+                { words: ["فرشاة", "معجون", "أسنان", "طبيب"], answer: "العناية بالأسنان" },
+                { words: ["نار", "حطب", "دخان", "رماد"], answer: "الاحتراق" }
+            ],
+            medium: [
+                { words: ["القاهرة", "بغداد", "دمشق", "عمّان"], answer: "عواصم عربية" },
+                { words: ["عطارد", "الزهرة", "الأرض", "المريخ"], answer: "كواكب المجموعة الشمسية" },
+                { words: ["دافنشي", "بيكاسو", "فان غوخ", "مونيه"], answer: "رسامون" },
+                { words: ["الأهرامات", "أبو الهول", "الأقصر", "الكرنك"], answer: "آثار مصرية" },
+                { words: ["حنجرة", "رئتان", "قصبة", "هواء"], answer: "الجهاز التنفسي" },
+                { words: ["محكمة", "قاضٍ", "محامٍ", "متهم"], answer: "القضاء" },
+                { words: ["ميزان", "كفة", "وزن", "كتلة"], answer: "القياس والوزن" },
+                { words: ["نهر النيل", "الأمازون", "دجلة", "الفرات"], answer: "أنهار" },
+                { words: ["جناح", "منقار", "ريش", "بيض"], answer: "الطيور" },
+                { words: ["ذاكرة", "معالج", "شاشة", "لوحة أم"], answer: "الحاسوب" },
+                { words: ["مومياء", "تابوت", "فرعون", "مقبرة"], answer: "مصر القديمة" },
+                { words: ["ريشة", "حبر", "ورق", "مخطوطة"], answer: "الكتابة" },
+                { words: ["سكر", "خميرة", "دقيق", "فرن"], answer: "المعجنات" },
+                { words: ["أذن", "طبلة", "قوقعة", "عصب"], answer: "السمع" },
+                { words: ["بوصلة", "خريطة", "شمال", "جنوب"], answer: "الاتجاهات" },
+                { words: ["نابليون", "يوليوس قيصر", "الإسكندر", "هانيبال"], answer: "قادة تاريخيون" },
+                { words: ["رئة", "قلب", "دم", "شريان"], answer: "الدورة الدموية" },
+                { words: ["كمان", "تشيلو", "فيولا", "كونترباص"], answer: "آلات وترية" },
+                { words: ["زمرد", "ياقوت", "ألماس", "سفير"], answer: "أحجار كريمة" },
+                { words: ["كسوف", "خسوف", "قمر", "شمس"], answer: "ظواهر فلكية" }
+            ],
+            hard: [
+                { words: ["ميركوري", "فينوس", "إيرث", "مارس"], answer: "كواكب بالإنجليزية" },
+                { words: ["غاليليو", "كوبرنيكوس", "كبلر", "نيوتن"], answer: "علماء الفلك" },
+                { words: ["هيروغليفية", "بردي", "فرعون", "معبد"], answer: "حضارة مصر" },
+                { words: ["أوديسيوس", "طروادة", "أخيل", "هوميروس"], answer: "الأساطير اليونانية" },
+                { words: ["دافنشي", "مايكل أنجلو", "رافائيل", "دوناتيلو"], answer: "عصر النهضة" },
+                { words: ["مانديلا", "غاندي", "مارتن لوثر كينغ", "روزا باركس"], answer: "النضال الحقوقي" },
+                { words: ["الأندلس", "قرطبة", "غرناطة", "إشبيلية"], answer: "تاريخ الأندلس" },
+                { words: ["نيتروجين", "بوتاسيوم", "فوسفور", "كالسيوم"], answer: "تغذية النبات" },
+                { words: ["البازلت", "الجرانيت", "الرخام", "الحجر الجيري"], answer: "الصخور" },
+                { words: ["كافكا", "كامو", "سارتر", "دوستويفسكي"], answer: "أدباء وفلاسفة" },
+                { words: ["دنا", "جين", "كروموسوم", "وراثة"], answer: "علم الوراثة" },
+                { words: ["ميتوكوندريا", "نواة", "ريبوسوم", "غشاء"], answer: "أجزاء الخلية" },
+                { words: ["قاف", "سين", "صاد", "ضاد"], answer: "حروف عربية" },
+                { words: ["الأمازون", "الكونغو", "النيل", "اليانغتسي"], answer: "أنهار كبرى" },
+                { words: ["أوريون", "الدب الأكبر", "العقرب", "ذات الكرسي"], answer: "كوكبات نجمية" },
+                { words: ["ابن سينا", "الرازي", "الزهراوي", "ابن النفيس"], answer: "علماء الطب" },
+                { words: ["هارون الرشيد", "المأمون", "المعتصم", "الأمين"], answer: "خلفاء عباسيون" },
+                { words: ["البوصلة", "الإسطرلاب", "المزولة", "الساعة الرملية"], answer: "أدوات القياس" },
+                { words: ["الطور", "الاستواء", "الانقسام", "النمو"], answer: "علم الأحياء" },
+                { words: ["الباستيل", "لويس السادس عشر", "روبسبير", "باريس"], answer: "الثورة الفرنسية" }
+            ],
+            expert: [
+                { words: ["زمزم", "الصفا", "المروة", "الكعبة"], answer: "مناسك الحج" },
+                { words: ["قوس قزح", "المطر", "الشمس", "الضوء"], answer: "ظواهر ضوئية" },
+                { words: ["الأوزون", "الغلاف الجوي", "الأشعة فوق البنفسجية", "الشمس"], answer: "حماية الأرض" },
+                { words: ["اللؤلؤ", "المحار", "البحر", "الغوص"], answer: "استخراج اللؤلؤ" },
+                { words: ["زحل", "الحلقات", "تيتان", "إنسيلادوس"], answer: "كوكب زحل" },
+                { words: ["ابن خلدون", "المقدمة", "العمران", "العصبية"], answer: "الفكر الاجتماعي" },
+                { words: ["السومريون", "المسمارية", "أور", "بلاد الرافدين"], answer: "الحضارة السومرية" },
+                { words: ["دالي", "الساعات", "الأحلام", "السريالية"], answer: "الفن السريالي" },
+                { words: ["الأندلس", "ابن زيدون", "ولادة", "قرطبة"], answer: "الأدب الأندلسي" },
+                { words: ["فهرنهايت", "سيلسيوس", "كلفن", "حرارة"], answer: "مقاييس الحرارة" },
+                { words: ["مورس", "نقاط", "شرطات", "تلغراف"], answer: "شفرة مورس" },
+                { words: ["أرخميدس", "الطفو", "الماء", "الإزاحة"], answer: "مبدأ أرخميدس" },
+                { words: ["التوراة", "الإنجيل", "الزبور", "القرآن"], answer: "الكتب السماوية" },
+                { words: ["الخوارزمي", "الجبر", "المعادلات", "اللوغاريتمات"], answer: "علم الجبر" },
+                { words: ["الفضة", "النحاس", "الذهب", "التوصيل"], answer: "موصلات الكهرباء" },
+                { words: ["هاملت", "عطيل", "ماكبث", "شكسبير"], answer: "مسرحيات شكسبير" },
+                { words: ["كليوباترا", "بطليموس", "الإسكندرية", "مصر"], answer: "العصر البطلمي" },
+                { words: ["ألفا", "بيتا", "غاما", "دلتا"], answer: "الحروف اليونانية" },
+                { words: ["أخيل", "شمشون", "كريبتونيت", "ثغرة"], answer: "نقطة الضعف" },
+                { words: ["بانوراما", "سراب", "وهم", "خداع"], answer: "تضليل البصر" }
+            ]
+        };
+
+        const levelPools = {
+            easy: [
+                { answer: "أنواع الفواكه", items: ["تفاح", "موز", "برتقال", "عنب", "مانجو", "فراولة", "بطيخ", "رمان", "تين", "كمثرى", "خوخ", "مشمش"] },
+                { answer: "أنواع الخضروات", items: ["جزر", "بطاطس", "طماطم", "خيار", "بصل", "ثوم", "باذنجان", "كوسة", "فلفل", "سبانخ", "ملفوف", "فجل"] },
+                { answer: "أيام الأسبوع", items: ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"] },
+                { answer: "فصول السنة", items: ["الربيع", "الصيف", "الخريف", "الشتاء"] },
+                { answer: "درجات الألوان", items: ["أحمر", "أزرق", "أخضر", "أصفر", "برتقالي", "بنفسجي", "أبيض", "أسود", "رمادي", "وردي"] },
+                { answer: "المشروبات اليومية", items: ["ماء", "حليب", "عصير", "شاي", "قهوة", "ليمونادة", "نعناع", "كاكاو"] },
+                { answer: "قطع الأثاث", items: ["طاولة", "كرسي", "سرير", "خزانة", "أريكة", "مكتب", "رف", "خزانة أحذية"] },
+                { answer: "أعضاء الجسم", items: ["يد", "قدم", "رأس", "عين", "أذن", "أنف", "لسان", "قلب", "معدة", "كتف"] }
+            ],
+            medium: [
+                { answer: "أنواع الطيور", items: ["صقر", "نسر", "حمامة", "عصفور", "بطة", "دجاجة", "بومة", "هدهد", "طاووس", "نورس", "بجع", "لقلاق"] },
+                { answer: "حيوانات ثديية", items: ["أسد", "نمر", "فهد", "ذئب", "فيل", "زرافة", "حصان", "بقرة", "جمل", "دلفين", "حوت", "غزال"] },
+                { answer: "آلات موسيقية", items: ["عود", "قانون", "ناي", "كمان", "بيانو", "طبلة", "دف", "جيتار", "هارب", "أكورديون"] },
+                { answer: "عناصر كيميائية", items: ["أكسجين", "هيدروجين", "كربون", "نيتروجين", "حديد", "نحاس", "ذهب", "فضة", "هيليوم", "كالسيوم"] },
+                { answer: "فلاسفة ومفكرون", items: ["أرسطو", "أفلاطون", "سقراط", "ديوجين", "طاليس", "ابن رشد", "الغزالي", "الفارابي"] },
+                { answer: "مدن عربية", items: ["مكة", "المدينة", "القدس", "الخرطوم", "الجزائر", "تونس", "الرباط", "بيروت", "صنعاء", "الدوحة"] },
+                { answer: "سلاسل وجبال", items: ["هملايا", "الألب", "الأنديز", "الأطلس", "روكي", "كليمنجارو", "إيفرست", "طوروس"] },
+                { answer: "أدوات هندسية", items: ["مسطرة", "فرجار", "منقلة", "مثلث", "قلم رصاص", "ممحاة"] }
+            ],
+            hard: [
+                { answer: "ظواهر فلكية", items: ["كسوف", "خسوف", "شفق قطبي", "شهاب", "نيزك", "مد وجزر", "انقلاب شمسي", "اعتدال ربيعي"] },
+                { answer: "حضارات قديمة", items: ["السومرية", "البابلية", "الآشورية", "الفرعونية", "الفينيقية", "الإغريقية", "الرومانية", "القرطاجية"] },
+                { answer: "أدباء وروائيون", items: ["كافكا", "كامو", "سارتر", "دوستويفسكي", "تولستوي", "تشيخوف", "شكسبير", "المتنبي", "الجاحظ", "نجيب محفوظ"] },
+                { answer: "عضيات الخلية", items: ["نواة", "ميتوكوندريا", "ريبوسوم", "غشاء بلازمي", "سيتوبلازم", "جهاز جولجي", "فجوة عصارية", "شبكة إندوبلازمية"] },
+                { answer: "فنون الشعر العربي", items: ["المعلقة", "الموشح", "الرجز", "القصيدة", "القافية", "العروض", "الوزن", "الديوان"] },
+                { answer: "رحالة ومستكشفون", items: ["ابن بطوطة", "ماركو بولو", "فاسكو دا غاما", "ماجلان", "كولومبوس", "ابن ماجد", "الإدريسي", "ليفيغستون"] },
+                { answer: "وحدات القياس", items: ["كلفن", "سيلسيوس", "فهرنهايت", "متر", "كيلوجرام", "نيوتن", "جول", "واط"] },
+                { answer: "معادن نفيسة", items: ["بلاتين", "روديوم", "بلاديوم", "إيريديوم", "ذهب", "فضة", "أوزميوم", "روثينيوم"] }
+            ],
+            expert: [
+                { answer: "مذاهب فلسفية", items: ["الوجودية", "العدمية", "الرواقية", "العقلانية", "التجريبية", "الجدلية", "البراغماتية", "الظاهراتية"] },
+                { answer: "مدارس فنية", items: ["السريالية", "الانطباعية", "التكعيبية", "الوحشية", "الباروك", "الواقعية", "التجريدية", "الكلاسيكية"] },
+                { answer: "مفاهيم الفيزياء", items: ["القصور الذاتي", "الزخم", "الانتروبيا", "التداخل", "الانكسار", "الاستقطاب", "الرنين", "الجاذبية"] },
+                { answer: "أنظمة الحكم التاريخية", items: ["الإقطاع", "الجمهورية", "الخلافة", "الإمبراطورية", "الديمقراطية", "الفيدرالية", "السلطنة", "المشيخة"] },
+                { answer: "مصطلحات علم الوراثة", items: ["الكروموسوم", "الأليل", "الطفرة", "النسخ", "الترجمة", "النمط الجيني", "النمط الظاهري", "الحمض النووي"] },
+                { answer: "أدوات الفلك التاريخية", items: ["الإسطرلاب", "المزولة", "الساعة الرملية", "الربعية", "التلسكوب", "المرصد", "ذات الحلق", "الأسطرلاب الكروي"] },
+                { answer: "مفاهيم الأساطير الكلاسيكية", items: ["أوديسة", "إلياذة", "طروادة", "أوليمب", "فالهالا", "أتلانتس", "ميدوسا", "باندورا"] },
+                { answer: "فروع الرياضيات", items: ["الجبر", "الهندسة", "التفاضل", "التكامل", "الاحتمالات", "المصفوفات", "اللوغاريتمات", "النظرية العددية"] }
+            ]
+        };
+
+        function build100Puzzles(levelKey) {
+            const list = [...seedPuzzles[levelKey]];
+            const pools = levelPools[levelKey];
+            const seen = new Set(list.map(p => p.words.slice().sort().join("|") + "::" + p.answer));
+
+            let poolIdx = 0;
+            let offset = 0;
+            let guards = 0;
+
+            while (list.length < 100 && guards < 2000) {
+                const group = pools[poolIdx % pools.length];
+                const items = group.items;
+                const picked = [];
+                for (let k = 0; k < 4; k++) {
+                    picked.push(items[(offset + k) % items.length]);
+                }
+
+                const sig = picked.slice().sort().join("|") + "::" + group.answer;
+                if (!seen.has(sig)) {
+                    seen.add(sig);
+                    list.push({ words: picked, answer: group.answer });
+                }
+
+                poolIdx++;
+                if (poolIdx % pools.length === 0) {
+                    offset++;
+                }
+                guards++;
+            }
+
+            return list.slice(0, 100);
+        }
+
+        const puzzlesDB = {
+            easy: build100Puzzles("easy"),
+            medium: build100Puzzles("medium"),
+            hard: build100Puzzles("hard"),
+            expert: build100Puzzles("expert")
+        };
+
+        const levelNames = {
+            easy: "المستوى السهل",
+            medium: "المستوى المتوسط",
+            hard: "المستوى الصعب",
+            expert: "المستوى الأصعب"
+        };
+
+        let currentLevel = "easy";
+        let currentIndex = 0;
+
+        function selectLevel(level) {
+            if (!puzzlesDB[level]) return;
+            currentLevel = level;
+            currentIndex = 0;
+
+            document.querySelectorAll(".level-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.getAttribute("data-level") === level);
+            });
+
+            populateDropdown();
+            loadPuzzle();
+        }
+
+        function populateDropdown() {
+            const select = document.getElementById("puzzleSelect");
+            const list = puzzlesDB[currentLevel];
+            select.innerHTML = "";
+
+            list.forEach((_, index) => {
+                const option = document.createElement("option");
+                option.value = String(index);
+                option.textContent = "لغز " + (index + 1);
+                select.appendChild(option);
+            });
+
+            document.getElementById("totalCountBadge").textContent = "(من أصل " + list.length + ")";
+        }
+
+        function jumpToPuzzle(index) {
+            const num = parseInt(index, 10);
+            if (!Number.isNaN(num) && num >= 0 && num < puzzlesDB[currentLevel].length) {
+                currentIndex = num;
+                loadPuzzle();
+            }
+        }
+
+        function loadPuzzle() {
+            const puzzle = puzzlesDB[currentLevel][currentIndex];
+            if (!puzzle) return;
+
+            document.getElementById("puzzleSelect").value = String(currentIndex);
+            document.getElementById("levelLabel").textContent = levelNames[currentLevel];
+            document.getElementById("puzzleNumberLabel").textContent = "لغز رقم #" + (currentIndex + 1);
+            document.getElementById("answerInput").value = "";
+            document.getElementById("feedbackMsg").textContent = "";
+            document.getElementById("feedbackMsg").className = "feedback";
+
+            const wordsGrid = document.getElementById("wordsGrid");
+            wordsGrid.innerHTML = "";
+            puzzle.words.forEach(word => {
+                const div = document.createElement("div");
+                div.className = "word-box";
+                div.textContent = word;
+                wordsGrid.appendChild(div);
+            });
+
+            renderDashes(puzzle.answer);
+        }
+
+        function renderDashes(answerText) {
+            const words = answerText.trim().split(/\s+/);
+            const countInfo = document.getElementById("wordCountInfo");
+            const container = document.getElementById("dashesContainer");
+
+            if (words.length === 1) {
+                countInfo.textContent = "💡 الإجابة مكونة من: كلمة واحدة (" + words[0].length + " حروف)";
+            } else if (words.length === 2) {
+                countInfo.textContent = "💡 الإجابة مكونة من: كلمتين";
+            } else {
+                countInfo.textContent = "💡 الإجابة مكونة من: " + words.length + " كلمات";
+            }
+
+            container.innerHTML = "";
+
+            words.forEach(word => {
+                const wordDiv = document.createElement("div");
+                wordDiv.className = "word-dashes";
+
+                for (let i = 0; i < word.length; i++) {
+                    const slot = document.createElement("div");
+                    slot.className = "char-slot";
+                    if (i === 0) {
+                        slot.classList.add("first-letter");
+                        slot.textContent = word[0];
+                    } else {
+                        slot.textContent = "ـ";
+                    }
+                    wordDiv.appendChild(slot);
+                }
+                container.appendChild(wordDiv);
+            });
+        }
+
+        function getDashesTextForCopy(answerText) {
+            const words = answerText.trim().split(/\s+/);
+            return words.map(word => {
+                const firstChar = word[0];
+                const rest = " _".repeat(Math.max(0, word.length - 1));
+                return firstChar + rest;
+            }).join("   /   ");
+        }
+
+        function copyFormattedPuzzle() {
+            const puzzle = puzzlesDB[currentLevel][currentIndex];
+            const words = puzzle.answer.trim().split(/\s+/);
+            const wordCountText = words.length === 1
+                ? "كلمة واحدة"
+                : (words.length === 2 ? "كلمتين" : words.length + " كلمات");
+            const dashesLine = getDashesTextForCopy(puzzle.answer);
+
+            const formattedText =
+`ألعاب 𝐑𝐄𝐃𝐒𝐎𝐔𝐋
+لعبة اربط الكلمات (${levelNames[currentLevel]} - #${currentIndex + 1})
+━━━━━━━━━━━━
+اكتشف الرابط المشترك بين الكلمات التالية:
+━━━━━━━━━━━━
+⓵ ${puzzle.words[0]}
+⓶ ${puzzle.words[1]}
+⓷ ${puzzle.words[2]}
+⓸ ${puzzle.words[3]}
+━━━━━━━━━━━━
+💡 المطلوب: ${wordCountText}
+التلميح: ${dashesLine}
+━━━━━━━━━━━━`;
+
+            const onCopied = () => {
+                const btn = document.getElementById("copyBtn");
+                const originalText = btn.innerHTML;
+                btn.innerHTML = "✅ تم نسخ اللغز بنجاح!";
+                btn.style.background = "#10b981";
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = "#2563eb";
+                }, 2000);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(formattedText).then(onCopied).catch(() => fallbackCopy(formattedText, onCopied));
+            } else {
+                fallbackCopy(formattedText, onCopied);
+            }
+        }
+
+        function fallbackCopy(text, callback) {
+            const area = document.createElement("textarea");
+            area.value = text;
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand("copy");
+            document.body.removeChild(area);
+            callback();
+        }
+
+        function normalizeArabic(text) {
+            return text.trim()
+                .replace(/[أإآ]/g, "ا")
+                .replace(/ة/g, "ه")
+                .replace(/ى/g, "ي")
+                .replace(/\s+/g, " ");
+        }
+
+        function checkAnswer() {
+            const userAns = normalizeArabic(document.getElementById("answerInput").value);
+            const correctAns = normalizeArabic(puzzlesDB[currentLevel][currentIndex].answer);
+            const feedback = document.getElementById("feedbackMsg");
+
+            if (!userAns) return;
+
+            if (userAns === correctAns) {
+                feedback.textContent = '🎉 إجابة صحيحة! الرابط هو: "' + puzzlesDB[currentLevel][currentIndex].answer + '"';
+                feedback.className = "feedback success";
+            } else {
+                feedback.textContent = "❌ إجابة خاطئة، حاول مرة أخرى!";
+                feedback.className = "feedback error";
+            }
+        }
+
+        function revealAnswer() {
+            const ans = puzzlesDB[currentLevel][currentIndex].answer;
+            const feedback = document.getElementById("feedbackMsg");
+            feedback.textContent = '🔑 الإجابة الصحيحة هي: "' + ans + '"';
+            feedback.className = "feedback success";
+        }
+
+        function nextPuzzle() {
+            const list = puzzlesDB[currentLevel];
+            currentIndex = (currentIndex + 1) % list.length;
+            loadPuzzle();
+        }
+
+        function prevPuzzle() {
+            const list = puzzlesDB[currentLevel];
+            currentIndex = (currentIndex - 1 + list.length) % list.length;
+            loadPuzzle();
+        }
+
+        selectLevel("easy");
+    </script>
+</body>
+</html>
